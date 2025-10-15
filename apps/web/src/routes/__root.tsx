@@ -15,17 +15,15 @@ import type { QueryClient } from "@tanstack/react-query";
 import type { ConvexQueryClient } from "@convex-dev/react-query";
 import type { ConvexReactClient } from "convex/react";
 import Loader from "@/components/loader";
-
 import { ClerkProvider, useAuth } from "@clerk/tanstack-react-start";
-import { getAuth } from "@clerk/tanstack-react-start/server";
+import { auth } from "@clerk/tanstack-react-start/server";
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest } from "@tanstack/react-start/server";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 
 const fetchClerkAuth = createServerFn({ method: "GET" }).handler(async () => {
-	const auth = await getAuth(getRequest());
-	const token = await auth.getToken({ template: "convex" });
-	return { userId: auth.userId, token };
+	const clerkAuth = await auth();
+	const token = await clerkAuth.getToken({ template: "convex" });
+	return { userId: clerkAuth.userId, token };
 });
 
 export interface RouterAppContext {
